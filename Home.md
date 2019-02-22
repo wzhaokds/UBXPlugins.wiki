@@ -5,6 +5,7 @@ The sample UBXPlugin codes demonstrate how to build a library to be able to link
 The sample codes is a simple prepayment model, based on historical aging curve, s-curve, and seasonality of the CPR. See the tabs, A-Curve, S-Curve, and Seasonality tabs in the UBXPlugin.xlsx file. The corresponding text data are stored in acurve-all.txt, scurve-all.txt, and season-all.txt.
 
 You can use 
+
 `gmake -s acurve`
 
 `gmake -s scurve`
