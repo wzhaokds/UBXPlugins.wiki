@@ -4,7 +4,7 @@
 
 UBX is a massively parallel data analytic system developed by KDS Global, LLC (KDS). It's used to too power the MBS (Mortgage Backed Securities) analytical database used by [CPR & CDR Technologies, Inc. (CPR&CDR)](http://www.cprcdr.com) and [KDS](http://www.kdsglobal.com).
 
-The system is written in C++ and use KDS Global's patterned sorter.
+The system is written in C++ and uses KDS' sorter to index all data fields for maximal runtime efficiency and flexibility.
 
 The UBXPlugins allow user to compile their proprietary (C++) codes to be linked into our system in the form of compiled library.
 
@@ -14,7 +14,7 @@ The benefits are several folds:
 2. very high performance, being C++ based
 3. access to the vast amount of raw, intermediate, and computed values of MBS data in our database, on-the-fly, to compute their own values
 
-Once linked into UBX system, the user defined value is computed for each data record, i.e. a loan or pool, in the cohort when user run ad-hoc queries on CPR&CDR or KDS websites.
+Once linked into UBX system, the user defined value is computed for each data record, i.e. a loan or pool, in the cohort when user run ad-hoc queries on [CPR&CDR](http://www.cprcdr.com) and [KDS](http://www.kdsglobal.com) websites.
 
 ## A Simple Prepayment Model
 
@@ -51,7 +51,7 @@ In this case, the HPI (or HPA) is built into the library, in a way very similar 
 
 The M2M LTV formula is then implemented as 
 
-`fCalc(LTVKey, OrigMonth, AsofMonth, OrigLTV, Factor) = Factor * OrigLTV * HPI[LTVKey, OrigMonth] /HPI[LTVKey, AsofMonth]`
+`fCalc(LTVKey, OrigMonth, AsofMonth, OrigLTV, Factor) = Factor * OrigLTV * HPI[LTVKey, OrigMonth] / HPI[LTVKey, AsofMonth]`
 
 where 
 
