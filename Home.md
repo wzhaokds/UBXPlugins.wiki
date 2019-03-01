@@ -16,6 +16,31 @@ The benefits are several folds:
 
 Once linked into UBX system, the user defined value is computed for each data record, i.e. a loan or pool, in the cohort when user run ad-hoc queries on [CPR&CDR](http://www.cprcdr.com) and [KDS](http://www.kdsglobal.com) websites.
 
+## Steps to Create a New UBXPlugin Function
+
+The new function has a unique name composed of two parts: 
+1. The function signature designation, e.g., UBXPf0113 in UBXPf0113_0853. Each character after the UBXP has the following meaning, UBXPfosif
+* "f": a function returning a floating point number
+* o: number of input object argument, zero in the case of "UBXPf0113"
+* s: number of string arguments, 1 in the case of "UBXPf0113"
+* i: number of integer arguments, 1 in the case of "UBXPf0113"
+* f: number of floating point arguments, 3 in the case of "UBXPf0113"
+
+2. The uniquely assigned function ID, a 4 character alpha-numeric string, "0853" in the case of "UBXPf0113_0853"
+
+So the first step to decide on the name of the function. For the case of M2M LTV, since the LTV is computed for each loan by its state (string), origination date (integer), current date (integer), original LTV (floating point), and factor (floating point), the function signature would be UBXPf0122. Then an arbitrary function ID can be selected, e.g., "3280". So the complete function name would be "UBXPf0122_3280".
+
+Next, check the UBXPlugins.hpp, and add the interface class, if needed:
+
+`class UBXP0122
+{
+public:
+    virtual double fCalc(const string& sInput, int iInput1, int iInput2,
+                         double fInput1, double fInput2) const = 0;
+};`
+
+The last step is to inherit the UBXP0122 class in your new UBXPf0122_3280.hpp file, and implement your own function.
+
 ## A Simple Prepayment Model
 
 The sample UBXPlugin codes, **UBXPf0113_0853**, demonstrate how to build a library to be able to link with our UBX System.
